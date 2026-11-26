@@ -1,201 +1,176 @@
-# 🛒 IntelliGrocery
+# 🛒 IntelliGrocery MBA
 
 <div align="center">
 
-### A smarter way to shop, manage, and understand grocery sales
+### Shop smarter. See the patterns behind every basket.
 
-An intelligent grocery storefront and admin dashboard, backed by a REST API and a
-Python service for forecasting, customer segmentation, and market basket analysis.
+A Streamlit grocery storefront and analytics workspace combining personalized
+shopping, inventory tools, and market basket analysis.
 
 <br />
 
-![React](https://img.shields.io/badge/React-18-149ECA?style=for-the-badge&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-20-43853D?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/Database-SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-analytics-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-PostgreSQL-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 </div>
 
 ---
 
-## ✨ What you can do
+## ✨ Explore the app
 
-| 🛍️ Shop | 🧑‍💼 Manage | 📊 Discover |
+| 🛍️ Shop | 🧑‍💼 Manage | 📊 Analyze |
 |:--|:--|:--|
-| Browse and search grocery products, manage a cart, and review orders. | Manage products and view sales, inventory, and customer analytics. | Explore demand forecasts, customer segments, and product associations. |
+| Browse products, manage a cart and wishlist, review orders, and get basket-based recommendations. | Review sales and inventory, manage products and users, and explore business settings. | Explore transaction patterns, association rules, customer activity, and sales trends. |
 
-### Storefront
+### Shopper experience
 
-- Customer registration and sign-in with token-based authentication
-- Product catalog, cart, checkout, and order history
-- Product search and product image uploads
+- Product catalog with search, filters, and cart controls
+- Purchase history, wishlist, and profile/settings pages
+- Recommendations informed by Apriori association rules
+- Optional shopping assistant for catalog questions and conversational help
 
 ### Admin workspace
 
-- Product management and inventory visibility
-- Sales KPIs, sales trends, top products, and category summaries
-- Low-stock alerts and recent orders
-- CSV and PDF report endpoints
-- Live communication with Socket.IO
+- KPI dashboard, sales and customer analytics, and product summaries
+- Inventory and product management
+- User administration and account activity
+- Configurable Apriori analysis and real-time transaction simulation
 
-### Machine-learning tools
+### Market basket analysis
 
-- **Demand forecasting** from historical sales using linear regression
-- **Customer segmentation** using K-Means clustering
-- **Market basket analysis** with Apriori frequent itemsets and association rules
-
-> **Scope note:** The current ML service exposes forecasting, clustering, and market
-> basket analysis. Other advanced techniques mentioned in older project descriptions
-> are not part of the current implementation.
+- Transaction encoding and frequent-itemset mining
+- Association-rule analysis with support, confidence, and lift
+- Recommendation scoring and multi-cart comparison
+- Incremental-learning simulation and support/confidence sensitivity analysis
+- Charts and visual summaries built with Plotly
 
 ---
 
-## 🧭 How it fits together
+## 🧭 Architecture
 
 ```mermaid
 flowchart LR
-    Shopper["🛍️ Customer / Admin"]
-    Web["⚛️ React + Vite<br/>Web application"]
-    API["🟩 Express + TypeScript<br/>REST API + Socket.IO"]
-    Store[("🗄️ SQLite<br/>Application data")]
-    ML["🐍 FastAPI<br/>ML service"]
+    Visitor["🛒 Shopper / Admin"]
+    App["🎈 Streamlit application<br/>Storefront · Admin · MBA"]
+    Logic["🧠 Python data and Apriori layers"]
+    Database[("🐘 PostgreSQL<br/>Products · Orders · Transactions")]
+    History[("💬 Local SQLite<br/>Assistant chat history")]
+    Assistant["🤖 Optional AI provider"]
 
-    Shopper --> Web
-    Web <-->|REST / realtime| API
-    API <--> Store
-    API -->|Forecast · Cluster · MBA| ML
+    Visitor --> App
+    App --> Logic
+    Logic <--> Database
+    App --> History
+    App -. optional configured replies .-> Assistant
 ```
 
-### Technology at a glance
+### Stack
 
 | Layer | Technologies |
 |:--|:--|
-| Web client | React 18, TypeScript, Vite, Tailwind CSS, Recharts |
-| Application API | Node.js 20, Express, TypeScript, Socket.IO |
-| Data store | SQLite via `better-sqlite3` |
-| ML API | Python 3.11, FastAPI, scikit-learn, pandas, mlxtend |
-| Deployment | Docker Compose, Nginx |
+| Application | Python, Streamlit |
+| Data and visualization | Pandas, NumPy, Plotly, scikit-learn |
+| Basket analysis | Python Apriori engine and association-rule metrics |
+| Database | PostgreSQL, psycopg2 |
+| Optional assistant | OpenAI-compatible local gateway or configured AI provider |
 
 ---
 
-## 🚀 Run locally
+## 🚀 Quick start
 
-### Requirements
+### Prerequisites
 
-- Node.js 20 or newer and npm
-- Python 3.11 and pip
+- Python 3.8 or newer
+- Docker Desktop (or a local PostgreSQL 15+ server)
 
-Open a terminal at the repository root. Start each component in its own terminal.
+### 1. Configure local settings
 
-### 1. Configure the API secret
+Copy the safe template and edit `.env` with your own values. The same PostgreSQL
+password must be set for `DB_PASSWORD` and `POSTGRES_PASSWORD`.
 
-Set a unique `JWT_SECRET` in a root-level `.env` file before starting the backend:
-
-```env
-JWT_SECRET=replace-with-a-long-random-secret
+```powershell
+Copy-Item .env.example .env
 ```
 
-Do not commit real secrets. The backend currently has a development fallback, so
-configure this value explicitly—especially outside a local development environment.
+Set a unique database password and, if you want an initial admin account, provide
+`INTELLIGROCERY_ADMIN_USERNAME` and `INTELLIGROCERY_ADMIN_PASSWORD` in `.env`.
+These values are intentionally blank in the example file; the app does not ship
+with shared default login credentials.
 
-### 2. Start the backend
+### 2. Start PostgreSQL
 
 ```bash
-cd backend
-npm ci
-npm run init-db
-npm run dev
+docker compose up -d postgres
 ```
 
-The API listens on **http://localhost:5000**. Its health endpoint is
-**http://localhost:5000/health**.
+The database is exposed at `localhost:5432`. The Compose file starts PostgreSQL
+only; start the Streamlit app separately.
 
-### 3. Start the ML service
+### 3. Install Python dependencies
 
-```bash
-cd ml
+```powershell
 python -m venv .venv
-```
-
-Activate the virtual environment, then install and run the service:
-
-```bash
-# macOS / Linux
-source .venv/bin/activate
-
-# Windows PowerShell (use this instead of the command above)
-# .\.venv\Scripts\Activate.ps1
-
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
 ```
 
-The ML service is available at **http://localhost:8000**; interactive API
-documentation is at **http://localhost:8000/docs**.
-
-### 4. Start the web app
+On macOS or Linux, activate the environment with:
 
 ```bash
-cd frontend
-npm ci
-npm run dev
+source .venv/bin/activate
 ```
 
-Open **http://localhost:5173**. The Vite development server proxies API, uploads,
-and Socket.IO requests to the backend.
+### 4. Launch IntelliGrocery
+
+```bash
+streamlit run frontend/app.py
+```
+
+Open **http://localhost:8501**. On startup, the app initializes its PostgreSQL
+schema and creates synthetic transaction data when the database is empty.
 
 ---
 
-## 🐳 Run with Docker Compose
+## 🧺 Analysis pages
 
-From the repository root:
-
-```bash
-docker compose up --build
-```
-
-| Service | Local address |
+| Workspace | What it shows |
 |:--|:--|
-| Web app | [http://localhost](http://localhost) |
-| Backend API | [http://localhost:5000/health](http://localhost:5000/health) |
-| ML API | [http://localhost:8000/docs](http://localhost:8000/docs) |
+| Exploratory analysis | Country, product frequency, revenue, basket-size, and hourly-order views |
+| Transaction encoding | Sparse basket representation and support tiers |
+| Apriori mining | Candidate passes, pruning, and frequent itemsets |
+| Rules analysis | Support/confidence, lift, co-occurrence, and distributions |
+| Recommendations | Coverage-weighted product suggestions and cart comparisons |
+| Incremental learning | Simulated purchases and rule evolution |
+| Sensitivity analysis | Support/confidence parameter comparisons |
+| Real-time simulation | Generated transactions and revenue updates |
+| Optimization summary | Overview of the platform's basket-analysis optimizations |
 
-Stop the services with `Ctrl+C`, or run `docker compose down`.
+### Sidebar parameters
 
-> **Database note:** The backend currently reads and writes SQLite
-> (`intelligrocery.db`). The Compose file also starts a PostgreSQL container, but
-> the application backend is not configured to use it. Do not assume PostgreSQL is
-> the active application database.
+| Parameter | Default | Effect |
+|:--|:--:|:--|
+| Minimum support | `0.02` | Lower values can find more itemsets and take longer |
+| Minimum confidence | `0.15` | Higher values keep more confident rules |
+| Minimum lift | `1.5` | Higher values focus on stronger associations |
+| Maximum itemset length | `4` | Limits the number of products per itemset |
 
 ---
 
-## 🔌 API map
+## 🔐 Configuration and data
 
-### Express application API
-
-| Area | Base path | Capabilities |
-|:--|:--|:--|
-| Authentication | `/api/auth` | Register and sign in |
-| Products | `/api/products` | Browse and manage products |
-| Cart | `/api/cart` | Read and update the shopping cart |
-| Orders | `/api/orders` | Place and review orders |
-| Analytics | `/api/analytics` | Admin dashboard metrics |
-| Reports | `/api/reports` | CSV and PDF reports |
-| Health | `/health` | Service status |
-
-### FastAPI machine-learning service
-
-| Endpoint | Method | Purpose |
-|:--|:--:|:--|
-| `/forecast` | `POST` | Forecast future sales from historical values |
-| `/cluster` | `POST` | Group customers using order and spend data |
-| `/mba` | `POST` | Find frequent itemsets and association rules from transactions |
-| `/health` | `GET` | Service status |
-
-Use the interactive docs at **http://localhost:8000/docs** to inspect request and
-response schemas.
+- Keep `.env` local; it is ignored by Git. Never commit API keys, database
+  passwords, or real account credentials.
+- Default account creation is opt-in through the `INTELLIGROCERY_*` environment
+  variables in `.env`. Use unique values for each installation.
+- The main application data lives in PostgreSQL. Assistant conversation history is
+  stored separately in `data/chat_history.sqlite3`.
+- The sample database and chat-history files are runtime data and are not included
+  in the repository.
+- To use assistant-generated conversational responses, configure an AI provider
+  key. Catalog lookup remains available without one.
 
 ---
 
@@ -204,33 +179,38 @@ response schemas.
 ```text
 .
 ├── backend/
-│   ├── src/
-│   │   ├── routes/          # Auth, products, cart, orders, analytics, reports
-│   │   ├── middleware/      # Authentication and role checks
-│   │   ├── db.ts            # SQLite connection
-│   │   └── schema.sql       # Database schema
-│   └── package.json
+│   ├── apriori_engine.py       # Basket mining and recommendation algorithms
+│   ├── data_layer.py           # PostgreSQL access and application data helpers
+│   ├── db_config.py            # Environment-based database configuration
+│   └── shopping_assistant.py   # Assistant catalog and conversation logic
 ├── frontend/
-│   └── src/
-│       ├── components/      # Shared UI
-│       ├── context/         # Authentication state
-│       └── pages/           # Customer and admin screens
-├── ml/
-│   ├── endpoints/           # Forecast, cluster, and MBA routes
-│   └── main.py              # FastAPI application
-├── docs/                    # Architecture and database diagrams
-└── docker-compose.yml
+│   ├── app.py                  # Streamlit entry point and analysis pages
+│   ├── pages_admin.py          # Admin workspace
+│   ├── pages_user.py           # Shopper experience
+│   └── shopping_assistant.py   # Chat UI
+├── data/                       # Local runtime data (Git-ignored)
+├── docs/                       # Setup, database, and user guides
+├── tests/
+└── requirements.txt
 ```
 
-## 📚 Project docs
+## 🧪 Tests
 
-- [System architecture](docs/System_Architecture.md)
-- [Database ER diagram](docs/Database_ER_Diagram.md)
+```bash
+python -m unittest discover -s tests -v
+```
+
+## 📚 Guides
+
+- [Quick start](QUICKSTART.md)
+- [Admin and user guide](ADMIN_USER_GUIDE.md)
+- [Database setup](DATABASE_SETUP.md)
+- [Change summary](CHANGES_SUMMARY.md)
 
 ---
 
 <div align="center">
 
-**IntelliGrocery** · Smart shopping meets actionable grocery analytics
+**IntelliGrocery MBA** · From shopping baskets to actionable insights
 
 </div>
