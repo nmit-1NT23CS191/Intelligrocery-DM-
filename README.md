@@ -1,170 +1,236 @@
-# 🛒 IntelliGrocery-Pro
+# 🛒 IntelliGrocery
 
 <div align="center">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" alt="Express.js" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=FastAPI&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-</div>
+
+### A smarter way to shop, manage, and understand grocery sales
+
+An intelligent grocery storefront and admin dashboard, backed by a REST API and a
+Python service for forecasting, customer segmentation, and market basket analysis.
 
 <br />
 
-**IntelliGrocery-Pro** is a full-stack, AI-powered intelligent grocery management and analytics platform. Built as an advanced final year project / startup MVP, it integrates product management, real-time analytics, demand forecasting, and market basket analysis.
+![React](https://img.shields.io/badge/React-18-149ECA?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20-43853D?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+</div>
 
 ---
 
-## 🌟 Key Features
+## ✨ What you can do
 
-### 👨‍💼 Admin Dashboard
-- **Real-Time KPI Tracking:** Total Users, Products, Orders, and Revenue.
-- **Advanced Analytics:** Sales trends (Line charts), Top products (Bar charts), and Category distribution (Pie charts) powered by Recharts.
-- **Inventory & Order Management:** Add, edit, or remove products and track low stock.
-- **Actionable Reports:** Export analytics and sales data to **CSV** or **PDF**.
+| 🛍️ Shop | 🧑‍💼 Manage | 📊 Discover |
+|:--|:--|:--|
+| Browse and search grocery products, manage a cart, and review orders. | Manage products and view sales, inventory, and customer analytics. | Explore demand forecasts, customer segments, and product associations. |
 
-### 🛒 Customer Interface
-- **Smart Search:** Instant product suggestions utilizing **Trie Data Structure**.
-- **Shopping Cart & Checkout:** Add to cart, modify quantities, and check out seamlessly.
-- **Order History:** Full visibility into past purchases.
+### Storefront
 
-### AI & Advanced Data Mining
-- 🤖 **Demand Prediction** — Linear Regression / ARIMA (Predicts next-period demand, alerts on shortages)
-- 👥 **Customer Segmentation** — K-Means Clustering for targeted basket analysis
-- 🧺 **Frequent Pattern Mining** — Apriori & FP-Growth (Adjustable min_support, output top pairs/combinations utilizing `mlxtend`)
-- 📈 **Association Rule Mining** — Conf/Lift analysis (Weighted Score = Lift × Profit Margin), Network Graph visualization
-- 💎 **High Utility Itemset Mining** — Ranks product combinations by utility (Quantity × Profit Margin)
-- 🔄 **Incremental Mining** — Real-time updates to frequent itemsets without full dataset retraining
-- 🚀 **Emerging Pattern Detection** — Growth rate analysis detecting rapidly growing itemsets month-over-month
-- 📊 **Multi-Level Mining** — Category, Sub-Category, and Product-level association rules
-- 🕸 **Community Detection** — Builds product association graph and uses Louvain algorithm via `NetworkX`
-- 🎯 **Sequential Pattern Mining** — Detects purchase flow order ($A \to B \to C$)
-- 🚨 **Anomaly Detection** — Isolation Forest / Z-score to detect abnormal sales spikes or drops
-- 📦 **Inventory Optimization** — Reorder Formula (Predicted Demand − Current Stock + Safety Buffer)
+- Customer registration and sign-in with token-based authentication
+- Product catalog, cart, checkout, and order history
+- Product search and product image uploads
 
-### ⚡ Real-Time Capabilities
-- **Live Updates:** Dashboard charts and KPIs update instantly via **Socket.IO** when new orders are placed.
+### Admin workspace
 
----
+- Product management and inventory visibility
+- Sales KPIs, sales trends, top products, and category summaries
+- Low-stock alerts and recent orders
+- CSV and PDF report endpoints
+- Live communication with Socket.IO
 
-## 🏗 Tech Stack
+### Machine-learning tools
 
-| Layer      | Technology               |
-| ---------- | ------------------------ |
-| **Frontend**   | React 18, Vite, Tailwind CSS, Recharts |
-| **Backend**    | Node.js, Express.js, TypeScript |
-| **Database**   | SQLite (Easily swappable with PostgreSQL/MySQL) |
-| **Real-time**  | Socket.IO                |
-| **ML Service** | Python, FastAPI, Scikit-learn, Pandas |
+- **Demand forecasting** from historical sales using linear regression
+- **Customer segmentation** using K-Means clustering
+- **Market basket analysis** with Apriori frequent itemsets and association rules
+
+> **Scope note:** The current ML service exposes forecasting, clustering, and market
+> basket analysis. Other advanced techniques mentioned in older project descriptions
+> are not part of the current implementation.
 
 ---
 
-## 📁 Repository Structure
+## 🧭 How it fits together
 
-```text
-IntelliGrocery-Pro/
-│
-├── frontend/            # React + Vite UI
-├── backend/             # Node.js + Express API
-├── ml/                  # Python FastAPI (Pandas, mlxtend, scikit-learn, NetworkX)
-├── docs/                # Architectural & Database Diagrams
-├── docker-compose.yml   # Docker composition
-└── README.md            # Project Documentation
+```mermaid
+flowchart LR
+    Shopper["🛍️ Customer / Admin"]
+    Web["⚛️ React + Vite<br/>Web application"]
+    API["🟩 Express + TypeScript<br/>REST API + Socket.IO"]
+    Store[("🗄️ SQLite<br/>Application data")]
+    ML["🐍 FastAPI<br/>ML service"]
+
+    Shopper --> Web
+    Web <-->|REST / realtime| API
+    API <--> Store
+    API -->|Forecast · Cluster · MBA| ML
 ```
 
-👉 See detailed architectural diagrams in the `docs` folder:
-- [System Architecture](docs/System_Architecture.md)
-- [Database ER Diagram](docs/Database_ER_Diagram.md)
+### Technology at a glance
+
+| Layer | Technologies |
+|:--|:--|
+| Web client | React 18, TypeScript, Vite, Tailwind CSS, Recharts |
+| Application API | Node.js 20, Express, TypeScript, Socket.IO |
+| Data store | SQLite via `better-sqlite3` |
+| ML API | Python 3.11, FastAPI, scikit-learn, pandas, mlxtend |
+| Deployment | Docker Compose, Nginx |
 
 ---
 
-## 🚀 Quick Start (Local Setup)
+## 🚀 Run locally
 
-You can run the application directly on your machine without Docker.
+### Requirements
 
-### 1️⃣ Backend Setup
+- Node.js 20 or newer and npm
+- Python 3.11 and pip
+
+Open a terminal at the repository root. Start each component in its own terminal.
+
+### 1. Configure the API secret
+
+Set a unique `JWT_SECRET` in a root-level `.env` file before starting the backend:
+
+```env
+JWT_SECRET=replace-with-a-long-random-secret
+```
+
+Do not commit real secrets. The backend currently has a development fallback, so
+configure this value explicitly—especially outside a local development environment.
+
+### 2. Start the backend
+
 ```bash
 cd backend
-npm install
-npm run init-db    # Initialize SQLite and seed data
-npm run dev        # Runs on http://localhost:5000
+npm ci
+npm run init-db
+npm run dev
 ```
 
-### 2️⃣ ML Service Setup
+The API listens on **http://localhost:5000**. Its health endpoint is
+**http://localhost:5000/health**.
+
+### 3. Start the ML service
+
 ```bash
 cd ml
-pip install -r requirements.txt
-uvicorn main:app --port 8000 --reload
+python -m venv .venv
 ```
 
-### 3️⃣ Frontend Setup
+Activate the virtual environment, then install and run the service:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell (use this instead of the command above)
+# .\.venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+The ML service is available at **http://localhost:8000**; interactive API
+documentation is at **http://localhost:8000/docs**.
+
+### 4. Start the web app
+
 ```bash
 cd frontend
-npm install
-npm run dev        # Runs on http://localhost:5173
+npm ci
+npm run dev
 ```
+
+Open **http://localhost:5173**. The Vite development server proxies API, uploads,
+and Socket.IO requests to the backend.
 
 ---
 
-## 🐳 Docker Deployment
+## 🐳 Run with Docker Compose
 
-To spin up the entire application utilizing Docker:
+From the repository root:
 
 ```bash
-docker-compose up -d --build
+docker compose up --build
 ```
 
----
+| Service | Local address |
+|:--|:--|
+| Web app | [http://localhost](http://localhost) |
+| Backend API | [http://localhost:5000/health](http://localhost:5000/health) |
+| ML API | [http://localhost:8000/docs](http://localhost:8000/docs) |
 
-## 🔑 Default Credentials
+Stop the services with `Ctrl+C`, or run `docker compose down`.
 
-| Role    | Email                          | Password  |
-|---------|--------------------------------|-----------|
-| **Admin**   | admin@intelligrocery.com       | admin123  |
-| **Customer**| (Register via the UI)          | N/A       |
-
----
-
-## 🔗 API Overview
-
-### Main Backend APIs
-| Category | Endpoints |
-| -------- | --------- |
-| **Auth** | `POST /api/auth/register`, `POST /api/auth/login` |
-| **Products** | `GET /api/products`, `POST /api/products`, `PUT /api/products/:id`, `DELETE /api/products/:id` |
-| **Cart** | `GET /api/cart`, `POST /api/cart` |
-| **Analytics** | `GET /api/analytics`, `GET /api/reports/csv`, `GET /api/reports/pdf` |
-
-### Python ML Microservice APIs
-| Endpoint | Method | Description |
-| -------- | ------ | ----------- |
-| `/forecast` | POST | Demand prediction (Linear Regression / ARIMA) |
-| `/cluster` | POST | Customer segmentation clustering (K-Means) |
-| `/mba` | POST | Frequent Pattern & Association Rule Mining (Apriori/FP-Growth) |
-| `/utility` | POST | High Utility Itemset Mining |
-| `/community` | POST | Graph-Based Community Detection (Louvain via NetworkX) |
-| `/sequence` | POST | Sequential Pattern Mining |
-| `/anomaly` | POST | Anomaly detection (Isolation Forest/Z-score) |
+> **Database note:** The backend currently reads and writes SQLite
+> (`intelligrocery.db`). The Compose file also starts a PostgreSQL container, but
+> the application backend is not configured to use it. Do not assume PostgreSQL is
+> the active application database.
 
 ---
 
-## 🛡 Security
-- **Authentication:** JWT (JSON Web Tokens)
-- **Data Protection:** Password hashing (Bcrypt)
-- **Access Control:** Role-Based Access Control (Admin vs. Customer)
-- **App Security:** CORS protection and environment variable secrets validation
+## 🔌 API map
+
+### Express application API
+
+| Area | Base path | Capabilities |
+|:--|:--|:--|
+| Authentication | `/api/auth` | Register and sign in |
+| Products | `/api/products` | Browse and manage products |
+| Cart | `/api/cart` | Read and update the shopping cart |
+| Orders | `/api/orders` | Place and review orders |
+| Analytics | `/api/analytics` | Admin dashboard metrics |
+| Reports | `/api/reports` | CSV and PDF reports |
+| Health | `/health` | Service status |
+
+### FastAPI machine-learning service
+
+| Endpoint | Method | Purpose |
+|:--|:--:|:--|
+| `/forecast` | `POST` | Forecast future sales from historical values |
+| `/cluster` | `POST` | Group customers using order and spend data |
+| `/mba` | `POST` | Find frequent itemsets and association rules from transactions |
+| `/health` | `GET` | Service status |
+
+Use the interactive docs at **http://localhost:8000/docs** to inspect request and
+response schemas.
 
 ---
 
-## 🔮 Future Enhancements
-- Deploy to AWS / Heroku
-- Cloud image storage (AWS S3)
-- Fully functional Mobile Application
-- Personalized User Recommendations Engine
+## 🗂️ Project layout
+
+```text
+.
+├── backend/
+│   ├── src/
+│   │   ├── routes/          # Auth, products, cart, orders, analytics, reports
+│   │   ├── middleware/      # Authentication and role checks
+│   │   ├── db.ts            # SQLite connection
+│   │   └── schema.sql       # Database schema
+│   └── package.json
+├── frontend/
+│   └── src/
+│       ├── components/      # Shared UI
+│       ├── context/         # Authentication state
+│       └── pages/           # Customer and admin screens
+├── ml/
+│   ├── endpoints/           # Forecast, cluster, and MBA routes
+│   └── main.py              # FastAPI application
+├── docs/                    # Architecture and database diagrams
+└── docker-compose.yml
+```
+
+## 📚 Project docs
+
+- [System architecture](docs/System_Architecture.md)
+- [Database ER diagram](docs/Database_ER_Diagram.md)
 
 ---
 
 <div align="center">
-Made with ❤️ by Ravi
+
+**IntelliGrocery** · Smart shopping meets actionable grocery analytics
+
 </div>
